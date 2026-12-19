@@ -1,9 +1,9 @@
 pipeline {
     agent any
-    environment {
+    /*environment {
         TF_VAR_filename = 'environment.txt'
         TF_VAR_content  = 'Values from environment variables'
-    }
+    }*/
     stages {
         stage('Checkout') {
             steps {
@@ -32,7 +32,7 @@ pipeline {
 
         stage('Print') {
             steps {
-                sh 'cat environment.txt'
+                sh 'cat tfvars.txt'
             }
         }
  }   
