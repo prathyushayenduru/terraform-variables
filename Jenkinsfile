@@ -30,12 +30,14 @@ pipeline {
 
         stage('Plan') {
             steps {
-                sh '''
+                 sh 'terraform plan -input=false -var-file=custom.tfvars -out=tfplan'
+
+                /*sh '''
                     terraform plan -input=false \
                     -var="filename=cli.txt" \
                     -var="content=Values from CLI arguments" \
                     -out=tfplan
-                '''
+                '''*/
             }
         }
 
@@ -47,7 +49,7 @@ pipeline {
 
         stage('Print') {
             steps {
-                sh 'cat cli.txt'
+                sh 'cat custom.txt'
             }
         }
  }   
