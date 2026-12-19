@@ -11,7 +11,7 @@ pipeline {
                     url: 'https://github.com/prathyushayenduru/terraform-variables.git'
             }
         }
-      stage('Inject Variables') {
+      /*stage('Inject Variables') {
             steps {
                 writeFile file: 'terraform.tfvars.json',
                           text: '''
@@ -21,7 +21,7 @@ pipeline {
 }
 '''
             }
-      }
+      }*/
         stage('Init') {
             steps {
                 sh 'terraform init'
@@ -42,7 +42,7 @@ pipeline {
 
         stage('Print') {
             steps {
-                sh 'cat json.txt'
+                sh 'cat auto.txt'
             }
         }
  }   
