@@ -20,6 +20,8 @@ pipeline {
     "content": "Values from JSON file"
 }
 '''
+            }
+      }
         stage('Init') {
             steps {
                 sh 'terraform init'
